@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Black Hole Time Lab — Preview</title>
+
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/simulation.css">
+
+    <script type="module" src="js/main.js"></script>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <header>
+        <nav>
+            <a href="#home">Black Hole Time Lab</a>
+
+            <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-controls="nav-links" aria-expanded="false" hidden>☰</button>
+            <div id="nav-links">
+                <a href="#simulation">Simulation</a>
+                <a href="#comparison">Comparison</a>
+                <a href="#physics">Physics</a>
+                <a href="#about">User Guide</a>
+                <a href="#references">References</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home -->
+        <section id="home">
+            <div class="hero-stage">
+                <svg class="hero-art" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <defs>
+                        <radialGradient id="hero-halo">
+                            <stop offset=".48" stop-color="#02040a"/>
+                            <stop offset=".53" stop-color="#fde68a" stop-opacity=".95"/>
+                            <stop offset=".58" stop-color="#d97706" stop-opacity=".5"/>
+                            <stop offset=".8" stop-color="#92400e" stop-opacity=".12"/>
+                            <stop offset="1" stop-color="#080d18" stop-opacity="0"/>
+                        </radialGradient>
+                        <linearGradient id="hero-shade">
+                            <stop stop-color="#080d18"/>
+                            <stop offset=".5" stop-color="#080d18" stop-opacity=".75"/>
+                            <stop offset="1" stop-color="#080d18" stop-opacity="0"/>
+                        </linearGradient>
+                    </defs>
+                    <g fill="#dbeafe"><circle cx="0.00" cy="0.00" r="1.2" opacity="0.20"/><circle cx="137.53" cy="73.91" r="0.55" opacity="0.32"/><circle cx="275.06" cy="147.82" r="0.55" opacity="0.44"/><circle cx="412.59" cy="221.73" r="0.55" opacity="0.56"/><circle cx="550.12" cy="295.64" r="0.55" opacity="0.68"/><circle cx="87.65" cy="369.55" r="0.55" opacity="0.80"/><circle cx="225.18" cy="43.46" r="0.55" opacity="0.20"/><circle cx="362.71" cy="117.37" r="1.2" opacity="0.32"/><circle cx="500.24" cy="191.28" r="0.55" opacity="0.44"/><circle cx="37.77" cy="265.19" r="0.55" opacity="0.56"/><circle cx="175.30" cy="339.10" r="0.55" opacity="0.68"/><circle cx="312.83" cy="13.01" r="0.55" opacity="0.80"/><circle cx="450.36" cy="86.92" r="0.55" opacity="0.20"/><circle cx="587.89" cy="160.83" r="0.55" opacity="0.32"/><circle cx="125.42" cy="234.74" r="1.2" opacity="0.44"/><circle cx="262.95" cy="308.65" r="0.55" opacity="0.56"/><circle cx="400.48" cy="382.56" r="0.55" opacity="0.68"/><circle cx="538.01" cy="56.47" r="0.55" opacity="0.80"/><circle cx="75.54" cy="130.38" r="0.55" opacity="0.20"/><circle cx="213.07" cy="204.29" r="0.55" opacity="0.32"/><circle cx="350.60" cy="278.20" r="0.55" opacity="0.44"/><circle cx="488.13" cy="352.11" r="1.2" opacity="0.56"/><circle cx="25.66" cy="26.02" r="0.55" opacity="0.68"/><circle cx="163.19" cy="99.93" r="0.55" opacity="0.80"/><circle cx="300.72" cy="173.84" r="0.55" opacity="0.20"/><circle cx="438.25" cy="247.75" r="0.55" opacity="0.32"/><circle cx="575.78" cy="321.66" r="0.55" opacity="0.44"/><circle cx="113.31" cy="395.57" r="0.55" opacity="0.56"/><circle cx="250.84" cy="69.48" r="1.2" opacity="0.68"/><circle cx="388.37" cy="143.39" r="0.55" opacity="0.80"/><circle cx="525.90" cy="217.30" r="0.55" opacity="0.20"/><circle cx="63.43" cy="291.21" r="0.55" opacity="0.32"/><circle cx="200.96" cy="365.12" r="0.55" opacity="0.44"/><circle cx="338.49" cy="39.03" r="0.55" opacity="0.56"/><circle cx="476.02" cy="112.94" r="0.55" opacity="0.68"/><circle cx="13.55" cy="186.85" r="1.2" opacity="0.80"/><circle cx="151.08" cy="260.76" r="0.55" opacity="0.20"/><circle cx="288.61" cy="334.67" r="0.55" opacity="0.32"/><circle cx="426.14" cy="8.58" r="0.55" opacity="0.44"/><circle cx="563.67" cy="82.49" r="0.55" opacity="0.56"/><circle cx="101.20" cy="156.40" r="0.55" opacity="0.68"/><circle cx="238.73" cy="230.31" r="0.55" opacity="0.80"/><circle cx="376.26" cy="304.22" r="1.2" opacity="0.20"/><circle cx="513.79" cy="378.13" r="0.55" opacity="0.32"/><circle cx="51.32" cy="52.04" r="0.55" opacity="0.44"/><circle cx="188.85" cy="125.95" r="0.55" opacity="0.56"/><circle cx="326.38" cy="199.86" r="0.55" opacity="0.68"/><circle cx="463.91" cy="273.77" r="0.55" opacity="0.80"/><circle cx="1.44" cy="347.68" r="0.55" opacity="0.20"/><circle cx="138.97" cy="21.59" r="1.2" opacity="0.32"/><circle cx="276.50" cy="95.50" r="0.55" opacity="0.44"/><circle cx="414.03" cy="169.41" r="0.55" opacity="0.56"/><circle cx="551.56" cy="243.32" r="0.55" opacity="0.68"/><circle cx="89.09" cy="317.23" r="0.55" opacity="0.80"/><circle cx="226.62" cy="391.14" r="0.55" opacity="0.20"/><circle cx="364.15" cy="65.05" r="0.55" opacity="0.32"/><circle cx="501.68" cy="138.96" r="1.2" opacity="0.44"/><circle cx="39.21" cy="212.87" r="0.55" opacity="0.56"/><circle cx="176.74" cy="286.78" r="0.55" opacity="0.68"/><circle cx="314.27" cy="360.69" r="0.55" opacity="0.80"/><circle cx="451.80" cy="34.60" r="0.55" opacity="0.20"/><circle cx="589.33" cy="108.51" r="0.55" opacity="0.32"/><circle cx="126.86" cy="182.42" r="0.55" opacity="0.44"/><circle cx="264.39" cy="256.33" r="1.2" opacity="0.56"/><circle cx="401.92" cy="330.24" r="0.55" opacity="0.68"/><circle cx="539.45" cy="4.15" r="0.55" opacity="0.80"/><circle cx="76.98" cy="78.06" r="0.55" opacity="0.20"/><circle cx="214.51" cy="151.97" r="0.55" opacity="0.32"/><circle cx="352.04" cy="225.88" r="0.55" opacity="0.44"/><circle cx="489.57" cy="299.79" r="0.55" opacity="0.56"/><circle cx="27.10" cy="373.70" r="1.2" opacity="0.68"/><circle cx="164.63" cy="47.61" r="0.55" opacity="0.80"/><circle cx="302.16" cy="121.52" r="0.55" opacity="0.20"/><circle cx="439.69" cy="195.43" r="0.55" opacity="0.32"/><circle cx="577.22" cy="269.34" r="0.55" opacity="0.44"/><circle cx="114.75" cy="343.25" r="0.55" opacity="0.56"/><circle cx="252.28" cy="17.16" r="0.55" opacity="0.68"/><circle cx="389.81" cy="91.07" r="1.2" opacity="0.80"/><circle cx="527.34" cy="164.98" r="0.55" opacity="0.20"/><circle cx="64.87" cy="238.89" r="0.55" opacity="0.32"/><circle cx="202.40" cy="312.80" r="0.55" opacity="0.44"/><circle cx="339.93" cy="386.71" r="0.55" opacity="0.56"/><circle cx="477.46" cy="60.62" r="0.55" opacity="0.68"/><circle cx="14.99" cy="134.53" r="0.55" opacity="0.80"/><circle cx="152.52" cy="208.44" r="1.2" opacity="0.20"/><circle cx="290.05" cy="282.35" r="0.55" opacity="0.32"/><circle cx="427.58" cy="356.26" r="0.55" opacity="0.44"/><circle cx="565.11" cy="30.17" r="0.55" opacity="0.56"/><circle cx="102.64" cy="104.08" r="0.55" opacity="0.68"/><circle cx="240.17" cy="177.99" r="0.55" opacity="0.80"/><circle cx="377.70" cy="251.90" r="0.55" opacity="0.20"/><circle cx="515.23" cy="325.81" r="1.2" opacity="0.32"/><circle cx="52.76" cy="399.72" r="0.55" opacity="0.44"/><circle cx="190.29" cy="73.63" r="0.55" opacity="0.56"/><circle cx="327.82" cy="147.54" r="0.55" opacity="0.68"/></g>
+                    <circle cx="465" cy="190" r="190" fill="url(#hero-halo)"/>
+                    <circle cx="465" cy="190" r="93" fill="#02040a"/>
+                    <rect width="600" height="400" fill="url(#hero-shade)"/>
+                </svg>
+                <div class="hero-content">
+                    <div class="hero-eyebrow">ASTRONOMY · GENERAL RELATIVITY</div>
+                    <h1>Black Hole<br><span>Time Lab</span></h1>
+                    <p class="hero-question">If one hour passes near a black hole, how much time passes far away?</p>
+                    <p class="hero-description">Explore how gravity changes the passage of time through an interactive simulation based on Einstein's general relativity.</p>
+                    <div class="hero-actions">
+                        <a href="#simulation">Explore Simulation &rarr;</a>
+                        <a href="#physics" class="hero-secondary">Learn the Physics</a>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-topics"><span>General Relativity</span><span>Time Dilation</span><span>Interactive Lab</span></div>
+        </section>
+
+        <!-- Interactive Simulation -->
+        <section id="simulation">
+            <h2>Gravitational Time Dilation Simulator</h2>
+
+            <div class="simulation-container">
+                <div class="black-hole-visual">
+                    <h3>Black Hole Visualization · Preview</h3><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button type="button" id="pov-btn" aria-pressed="true">First-Person View</button><button type="button" id="diagram-btn" aria-pressed="false">Scientific Diagram</button></div><div id="pov" style="position:relative;overflow:hidden;aspect-ratio:3/2;background:#000;border-radius:10px"><div id="pov-art" style="position:absolute;inset:0;background:radial-gradient(ellipse at center,#000 12%,#f59e0b 15%,#5a1803 28%,#000 45%);transform:scale(1);transition:transform 120ms ease-out"><img id="pov-image" src="https://svs.gsfc.nasa.gov/vis/a010000/a013300/a013326/Black_Hole_Accretion_Disk_Sim_4k_ProRes.00386_print.jpg" alt="" style="width:100%;height:100%;object-fit:contain;display:block" onerror="this.style.display='none';document.getElementById('pov-credit').textContent='Illustrative fallback: NASA image unavailable'"></div><span id="pov-distance" style="position:absolute;bottom:10px;left:10px;background:#080d18d9;padding:6px 10px;border-radius:6px;color:white">2.00 Rs</span></div><p id="pov-credit" style="font-size:12px;color:#aab8cc">NASA Goddard / Jeremy Schnittman · Scientific visualization; illustrative zoom, not ray tracing.</p>
+
+                    <div id="black-hole-display">
+                        <svg id="black-hole-svg" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" role="img"
+                            aria-label="Black hole and observer position diagram">
+                            <defs>
+                                <radialGradient id="space-glow">
+                                    <stop offset="0%" stop-color="#254b70" />
+                                    <stop offset="55%" stop-color="#14283f" />
+                                    <stop offset="100%" stop-color="#080d18" />
+                                </radialGradient>
+
+                                <radialGradient id="event-glow">
+                                    <stop offset="60%" stop-color="#000000" />
+                                    <stop offset="78%" stop-color="#f59e0b" />
+                                    <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+                                </radialGradient>
+                            </defs>
+
+                            <!-- Space Background -->
+                            <rect width="600" height="400" fill="url(#space-glow)" />
+
+                            <!-- Decorative Star Field -->
+                            <g class="star-field" fill="#ffffff">
+                                <circle cx="45" cy="50" r="1.5" opacity="0.7" />
+                                <circle cx="120" cy="110" r="1" opacity="0.5" />
+                                <circle cx="310" cy="55" r="1.5" opacity="0.8" />
+                                <circle cx="470" cy="85" r="1" opacity="0.6" />
+                                <circle cx="550" cy="40" r="1.5" opacity="0.7" />
+                                <circle cx="80" cy="300" r="1" opacity="0.5" />
+                                <circle cx="380" cy="330" r="1.5" opacity="0.6" />
+                                <circle cx="520" cy="290" r="1" opacity="0.8" />
+                                <circle cx="330" cy="150" r="1" opacity="0.5" />
+                                <circle cx="570" cy="180" r="1.5" opacity="0.7" />
+                            </g>
+
+                            <!-- Black Hole Glow -->
+                            <circle cx="200" cy="200" r="125" fill="url(#event-glow)" />
+
+                            <!-- Event Horizon -->
+                            <circle cx="200" cy="200" r="75" fill="#000000" stroke="#fbbf24" stroke-width="2" />
+
+                            <!-- Distance Guide -->
+                            <line x1="275" y1="200" x2="550" y2="200" stroke="#64748b" stroke-width="2"
+                                stroke-dasharray="6 6" />
+
+                            <!-- Observer -->
+                            <g id="observer" transform="translate(350,200)">
+                                <circle class="observer-pulse" r="20" fill="none"
+                                    stroke="#38bdf8" stroke-width="2" />
+                                <circle r="12" fill="#38bdf8" stroke="#ffffff" stroke-width="2" />
+
+                                <text x="0" y="-25" fill="#ffffff" text-anchor="middle" font-size="16">
+                                    Observer
+                                </text>
+                            </g>
+
+                            <!-- Labels -->
+                            <text x="200" y="320" fill="#fbbf24" text-anchor="middle" font-size="15">
+                                Event Horizon
+                            </text>
+
+                            <text x="300" y="380" fill="#94a3b8" text-anchor="middle" font-size="13">
+                                Schwarzschild Black Hole (Not to Scale)
+                            </text>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Simulation Controls -->
+                <div class="simulation-controls">
+                    <h3>Time Comparison</h3>
+
+                    <div class="dual-clocks"><div class="analog-clock-card near"><span>Near Black Hole</span><svg id="near-dial" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="75" class="dial-face"/><line x1="80" y1="18" x2="80" y2="9" class="major"/><line x1="87.10793550220043" y1="12.372511114957419" x2="87.4215208920034" y2="9.388945428852594" class="minor"/><line x1="94.13799497560763" y1="13.485963150101213" x2="94.76173004806091" y2="10.551520347899796" class="minor"/><line x1="101.01315561749642" y1="15.328156891929567" x2="101.94020660062127" y2="12.474987343044106" class="minor"/><line x1="107.6580917291544" y1="17.878908880303143" x2="108.87830165838182" y2="15.138272507375333" class="minor"/><line x1="111" y1="26.306424965364798" x2="115.5" y2="18.51219633130485" class="major"/><line x1="119.96939715588817" y1="24.986844382503577" x2="121.73275291276559" y2="22.559793399378734" class="minor"/><line x1="125.50088123240236" y1="29.466151867537192" x2="127.50827305147894" y2="27.23671739110501" class="minor"/><line x1="130.5338481324628" y1="34.499118767597636" x2="132.763282608895" y2="32.49172694852106" class="minor"/><line x1="135.0131556174964" y1="40.030602844111826" x2="137.44020660062125" y2="38.26724708723441" class="minor"/><line x1="133.6935750346352" y1="48.99999999999999" x2="141.48780366869514" y2="44.49999999999999" class="major"/><line x1="142.12109111969687" y1="52.34190827084558" x2="144.86172749262465" y2="51.12169834161817" class="minor"/><line x1="144.67184310807045" y1="58.98684438250358" x2="147.52501265695588" y2="58.059793399378734" class="minor"/><line x1="146.5140368498988" y1="65.86200502439237" x2="149.44847965210022" y2="65.23826995193909" class="minor"/><line x1="147.62748888504257" y1="72.89206449779957" x2="150.6110545711474" y2="72.5784791079966" class="minor"/><line x1="142" y1="79.99999999999999" x2="151" y2="79.99999999999999" class="major"/><line x1="147.6274888850426" y1="87.10793550220043" x2="150.6110545711474" y2="87.42152089200339" class="minor"/><line x1="146.5140368498988" y1="94.13799497560764" x2="149.44847965210022" y2="94.76173004806091" class="minor"/><line x1="144.67184310807045" y1="101.01315561749642" x2="147.5250126569559" y2="101.94020660062127" class="minor"/><line x1="142.12109111969687" y1="107.6580917291544" x2="144.86172749262465" y2="108.8783016583818" class="minor"/><line x1="133.69357503463522" y1="110.99999999999999" x2="141.48780366869516" y2="115.49999999999999" class="major"/><line x1="135.0131556174964" y1="119.96939715588817" x2="137.44020660062125" y2="121.73275291276559" class="minor"/><line x1="130.53384813246282" y1="125.50088123240234" x2="132.763282608895" y2="127.50827305147891" class="minor"/><line x1="125.50088123240238" y1="130.5338481324628" x2="127.50827305147894" y2="132.76328260889497" class="minor"/><line x1="119.96939715588817" y1="135.0131556174964" x2="121.73275291276559" y2="137.44020660062125" class="minor"/><line x1="111" y1="133.69357503463522" x2="115.5" y2="141.48780366869516" class="major"/><line x1="107.6580917291544" y1="142.12109111969687" x2="108.8783016583818" y2="144.86172749262465" class="minor"/><line x1="101.01315561749644" y1="144.67184310807045" x2="101.94020660062128" y2="147.52501265695588" class="minor"/><line x1="94.13799497560763" y1="146.5140368498988" x2="94.76173004806091" y2="149.44847965210022" class="minor"/><line x1="87.10793550220042" y1="147.6274888850426" x2="87.42152089200339" y2="150.6110545711474" class="minor"/><line x1="80.00000000000003" y1="142" x2="80.00000000000004" y2="151" class="major"/><line x1="72.8920644977996" y1="147.6274888850426" x2="72.57847910799663" y2="150.6110545711474" class="minor"/><line x1="65.86200502439239" y1="146.5140368498988" x2="65.2382699519391" y2="149.44847965210022" class="minor"/><line x1="58.986844382503584" y1="144.67184310807045" x2="58.05979339937875" y2="147.5250126569559" class="minor"/><line x1="52.341908270845586" y1="142.12109111969687" x2="51.121698341618185" y2="144.86172749262465" class="minor"/><line x1="49.000000000000014" y1="133.69357503463522" x2="44.50000000000002" y2="141.48780366869516" class="major"/><line x1="40.03060284411183" y1="135.01315561749644" x2="38.267247087234416" y2="137.44020660062128" class="minor"/><line x1="34.499118767597636" y1="130.53384813246282" x2="32.49172694852106" y2="132.763282608895" class="minor"/><line x1="29.466151867537206" y1="125.50088123240238" x2="27.236717391105024" y2="127.50827305147895" class="minor"/><line x1="24.986844382503584" y1="119.96939715588817" x2="22.55979339937874" y2="121.73275291276559" class="minor"/><line x1="26.30642496536482" y1="111.00000000000003" x2="18.512196331304878" y2="115.50000000000003" class="major"/><line x1="17.878908880303165" y1="107.65809172915446" x2="15.138272507375362" y2="108.87830165838186" class="minor"/><line x1="15.328156891929567" y1="101.01315561749644" x2="12.474987343044106" y2="101.94020660062128" class="minor"/><line x1="13.485963150101227" y1="94.13799497560767" x2="10.55152034789981" y2="94.76173004806094" class="minor"/><line x1="12.372511114957419" y1="87.10793550220049" x2="9.388945428852594" y2="87.42152089200346" class="minor"/><line x1="18" y1="80.00000000000001" x2="9" y2="80.00000000000001" class="major"/><line x1="12.372511114957405" y1="72.8920644977996" x2="9.388945428852594" y2="72.57847910799664" class="minor"/><line x1="13.485963150101227" y1="65.86200502439236" x2="10.55152034789981" y2="65.23826995193909" class="minor"/><line x1="15.328156891929552" y1="58.98684438250359" x2="12.474987343044091" y2="58.05979339937875" class="minor"/><line x1="17.87890888030313" y1="52.341908270845614" x2="15.13827250737532" y2="51.12169834161821" class="minor"/><line x1="26.306424965364805" y1="48.99999999999999" x2="18.512196331304857" y2="44.49999999999999" class="major"/><line x1="24.986844382503563" y1="40.03060284411184" x2="22.559793399378727" y2="38.26724708723442" class="minor"/><line x1="29.466151867537206" y1="34.49911876759762" x2="27.236717391105024" y2="32.49172694852105" class="minor"/><line x1="34.49911876759765" y1="29.466151867537192" x2="32.49172694852107" y2="27.23671739110501" class="minor"/><line x1="40.03060284411181" y1="24.986844382503584" x2="38.267247087234395" y2="22.55979339937874" class="minor"/><line x1="49.00000000000002" y1="26.30642496536479" x2="44.50000000000002" y2="18.512196331304843" class="major"/><line x1="52.34190827084559" y1="17.878908880303136" x2="51.121698341618185" y2="15.138272507375333" class="minor"/><line x1="58.98684438250356" y1="15.328156891929567" x2="58.05979339937872" y2="12.474987343044106" class="minor"/><line x1="65.86200502439239" y1="13.485963150101213" x2="65.23826995193912" y2="10.551520347899796" class="minor"/><line x1="72.89206449779957" y1="12.372511114957419" x2="72.57847910799661" y2="9.388945428852594" class="minor"/><text x="105" y="36.69872981077806" class="dial-number">1</text><text x="123.30127018922192" y="54.99999999999999" class="dial-number">2</text><text x="130" y="80" class="dial-number">3</text><text x="123.30127018922194" y="104.99999999999999" class="dial-number">4</text><text x="105" y="123.30127018922194" class="dial-number">5</text><text x="80" y="130" class="dial-number">6</text><text x="55.000000000000014" y="123.30127018922194" class="dial-number">7</text><text x="36.69872981077808" y="105.00000000000003" class="dial-number">8</text><text x="30" y="80.00000000000001" class="dial-number">9</text><text x="36.69872981077807" y="54.99999999999999" class="dial-number">10</text><text x="54.99999999999998" y="36.69872981077808" class="dial-number">11</text><text x="79.99999999999999" y="30" class="dial-number">12</text><line id="near-hour" x1="80" y1="80" x2="80" y2="48" class="hour-hand"/><line id="near-minute" x1="80" y1="80" x2="80" y2="34" class="minute-hand"/><line id="near-second" x1="80" y1="80" x2="80" y2="18" class="second-hand"/><circle cx="80" cy="80" r="4" class="dial-hub"/></svg><span id="near-clock">00:00:00</span></div><div class="analog-clock-card far"><span>Far Away</span><svg id="far-dial" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="75" class="dial-face"/><line x1="80" y1="18" x2="80" y2="9" class="major"/><line x1="87.10793550220043" y1="12.372511114957419" x2="87.4215208920034" y2="9.388945428852594" class="minor"/><line x1="94.13799497560763" y1="13.485963150101213" x2="94.76173004806091" y2="10.551520347899796" class="minor"/><line x1="101.01315561749642" y1="15.328156891929567" x2="101.94020660062127" y2="12.474987343044106" class="minor"/><line x1="107.6580917291544" y1="17.878908880303143" x2="108.87830165838182" y2="15.138272507375333" class="minor"/><line x1="111" y1="26.306424965364798" x2="115.5" y2="18.51219633130485" class="major"/><line x1="119.96939715588817" y1="24.986844382503577" x2="121.73275291276559" y2="22.559793399378734" class="minor"/><line x1="125.50088123240236" y1="29.466151867537192" x2="127.50827305147894" y2="27.23671739110501" class="minor"/><line x1="130.5338481324628" y1="34.499118767597636" x2="132.763282608895" y2="32.49172694852106" class="minor"/><line x1="135.0131556174964" y1="40.030602844111826" x2="137.44020660062125" y2="38.26724708723441" class="minor"/><line x1="133.6935750346352" y1="48.99999999999999" x2="141.48780366869514" y2="44.49999999999999" class="major"/><line x1="142.12109111969687" y1="52.34190827084558" x2="144.86172749262465" y2="51.12169834161817" class="minor"/><line x1="144.67184310807045" y1="58.98684438250358" x2="147.52501265695588" y2="58.059793399378734" class="minor"/><line x1="146.5140368498988" y1="65.86200502439237" x2="149.44847965210022" y2="65.23826995193909" class="minor"/><line x1="147.62748888504257" y1="72.89206449779957" x2="150.6110545711474" y2="72.5784791079966" class="minor"/><line x1="142" y1="79.99999999999999" x2="151" y2="79.99999999999999" class="major"/><line x1="147.6274888850426" y1="87.10793550220043" x2="150.6110545711474" y2="87.42152089200339" class="minor"/><line x1="146.5140368498988" y1="94.13799497560764" x2="149.44847965210022" y2="94.76173004806091" class="minor"/><line x1="144.67184310807045" y1="101.01315561749642" x2="147.5250126569559" y2="101.94020660062127" class="minor"/><line x1="142.12109111969687" y1="107.6580917291544" x2="144.86172749262465" y2="108.8783016583818" class="minor"/><line x1="133.69357503463522" y1="110.99999999999999" x2="141.48780366869516" y2="115.49999999999999" class="major"/><line x1="135.0131556174964" y1="119.96939715588817" x2="137.44020660062125" y2="121.73275291276559" class="minor"/><line x1="130.53384813246282" y1="125.50088123240234" x2="132.763282608895" y2="127.50827305147891" class="minor"/><line x1="125.50088123240238" y1="130.5338481324628" x2="127.50827305147894" y2="132.76328260889497" class="minor"/><line x1="119.96939715588817" y1="135.0131556174964" x2="121.73275291276559" y2="137.44020660062125" class="minor"/><line x1="111" y1="133.69357503463522" x2="115.5" y2="141.48780366869516" class="major"/><line x1="107.6580917291544" y1="142.12109111969687" x2="108.8783016583818" y2="144.86172749262465" class="minor"/><line x1="101.01315561749644" y1="144.67184310807045" x2="101.94020660062128" y2="147.52501265695588" class="minor"/><line x1="94.13799497560763" y1="146.5140368498988" x2="94.76173004806091" y2="149.44847965210022" class="minor"/><line x1="87.10793550220042" y1="147.6274888850426" x2="87.42152089200339" y2="150.6110545711474" class="minor"/><line x1="80.00000000000003" y1="142" x2="80.00000000000004" y2="151" class="major"/><line x1="72.8920644977996" y1="147.6274888850426" x2="72.57847910799663" y2="150.6110545711474" class="minor"/><line x1="65.86200502439239" y1="146.5140368498988" x2="65.2382699519391" y2="149.44847965210022" class="minor"/><line x1="58.986844382503584" y1="144.67184310807045" x2="58.05979339937875" y2="147.5250126569559" class="minor"/><line x1="52.341908270845586" y1="142.12109111969687" x2="51.121698341618185" y2="144.86172749262465" class="minor"/><line x1="49.000000000000014" y1="133.69357503463522" x2="44.50000000000002" y2="141.48780366869516" class="major"/><line x1="40.03060284411183" y1="135.01315561749644" x2="38.267247087234416" y2="137.44020660062128" class="minor"/><line x1="34.499118767597636" y1="130.53384813246282" x2="32.49172694852106" y2="132.763282608895" class="minor"/><line x1="29.466151867537206" y1="125.50088123240238" x2="27.236717391105024" y2="127.50827305147895" class="minor"/><line x1="24.986844382503584" y1="119.96939715588817" x2="22.55979339937874" y2="121.73275291276559" class="minor"/><line x1="26.30642496536482" y1="111.00000000000003" x2="18.512196331304878" y2="115.50000000000003" class="major"/><line x1="17.878908880303165" y1="107.65809172915446" x2="15.138272507375362" y2="108.87830165838186" class="minor"/><line x1="15.328156891929567" y1="101.01315561749644" x2="12.474987343044106" y2="101.94020660062128" class="minor"/><line x1="13.485963150101227" y1="94.13799497560767" x2="10.55152034789981" y2="94.76173004806094" class="minor"/><line x1="12.372511114957419" y1="87.10793550220049" x2="9.388945428852594" y2="87.42152089200346" class="minor"/><line x1="18" y1="80.00000000000001" x2="9" y2="80.00000000000001" class="major"/><line x1="12.372511114957405" y1="72.8920644977996" x2="9.388945428852594" y2="72.57847910799664" class="minor"/><line x1="13.485963150101227" y1="65.86200502439236" x2="10.55152034789981" y2="65.23826995193909" class="minor"/><line x1="15.328156891929552" y1="58.98684438250359" x2="12.474987343044091" y2="58.05979339937875" class="minor"/><line x1="17.87890888030313" y1="52.341908270845614" x2="15.13827250737532" y2="51.12169834161821" class="minor"/><line x1="26.306424965364805" y1="48.99999999999999" x2="18.512196331304857" y2="44.49999999999999" class="major"/><line x1="24.986844382503563" y1="40.03060284411184" x2="22.559793399378727" y2="38.26724708723442" class="minor"/><line x1="29.466151867537206" y1="34.49911876759762" x2="27.236717391105024" y2="32.49172694852105" class="minor"/><line x1="34.49911876759765" y1="29.466151867537192" x2="32.49172694852107" y2="27.23671739110501" class="minor"/><line x1="40.03060284411181" y1="24.986844382503584" x2="38.267247087234395" y2="22.55979339937874" class="minor"/><line x1="49.00000000000002" y1="26.30642496536479" x2="44.50000000000002" y2="18.512196331304843" class="major"/><line x1="52.34190827084559" y1="17.878908880303136" x2="51.121698341618185" y2="15.138272507375333" class="minor"/><line x1="58.98684438250356" y1="15.328156891929567" x2="58.05979339937872" y2="12.474987343044106" class="minor"/><line x1="65.86200502439239" y1="13.485963150101213" x2="65.23826995193912" y2="10.551520347899796" class="minor"/><line x1="72.89206449779957" y1="12.372511114957419" x2="72.57847910799661" y2="9.388945428852594" class="minor"/><text x="105" y="36.69872981077806" class="dial-number">1</text><text x="123.30127018922192" y="54.99999999999999" class="dial-number">2</text><text x="130" y="80" class="dial-number">3</text><text x="123.30127018922194" y="104.99999999999999" class="dial-number">4</text><text x="105" y="123.30127018922194" class="dial-number">5</text><text x="80" y="130" class="dial-number">6</text><text x="55.000000000000014" y="123.30127018922194" class="dial-number">7</text><text x="36.69872981077808" y="105.00000000000003" class="dial-number">8</text><text x="30" y="80.00000000000001" class="dial-number">9</text><text x="36.69872981077807" y="54.99999999999999" class="dial-number">10</text><text x="54.99999999999998" y="36.69872981077808" class="dial-number">11</text><text x="79.99999999999999" y="30" class="dial-number">12</text><line id="far-hour" x1="80" y1="80" x2="80" y2="48" class="hour-hand"/><line id="far-minute" x1="80" y1="80" x2="80" y2="34" class="minute-hand"/><line id="far-second" x1="80" y1="80" x2="80" y2="18" class="second-hand"/><circle cx="80" cy="80" r="4" class="dial-hub"/></svg><span id="far-clock">00:00:00</span></div></div>
+                    <div class="clock-actions">
+                        <button id="start-button" type="button">Start</button>
+                        <button id="reset-button" type="button">Reset</button>
+                    </div>
+                    <div class="clock-speed">1 real second = 60 far-away seconds</div>
+                </div>
+                <div class="simulation-controls shared-controls">
+                    <h3>Distance Control</h3>
+                    <label for="distance-slider">
+                        Distance from Black Hole
+                    </label>
+
+                    <input type="range" id="distance-slider" min="1.01" max="10" step="0.01" value="2">
+
+                    <div class="distance-presets" role="group" aria-label="Quick observer distances">
+                        <button type="button" class="distance-preset" data-distance="1.1" aria-pressed="false">1.1 Rs</button>
+                        <button type="button" class="distance-preset" data-distance="2" aria-pressed="true">2 Rs</button>
+                        <button type="button" class="distance-preset" data-distance="5" aria-pressed="false">5 Rs</button>
+                        <button type="button" class="distance-preset" data-distance="10" aria-pressed="false">10 Rs</button>
+                    </div>
+
+                    <p>
+                        Distance:
+                        <span id="distance-value">2.00</span> Rs
+                    </p>
+
+                    <div class="time-dilation-info">
+                        <div class="time-stat">
+                            <span class="stat-label">Time Dilation Factor</span>
+                            <strong id="dilation-factor">0.7071</strong>
+                        </div>
+
+                        <div class="time-stat">
+                            <span class="stat-label">Near Clock Rate</span>
+                            <strong id="clock-rate">70.71%</strong>
+                        </div>
+                    </div>
+
+                    <div class="time-prediction">
+                        <h3>If one hour passes near the black hole...</h3>
+                        <div class="prediction-grid">
+                            <div><span>Near Black Hole</span><strong>01:00:00</strong></div>
+                            <div><span>Far Away</span><strong id="predicted-far-time">01:24:51</strong></div>
+                        </div>
+                        <small>Assuming the observer remains at the selected distance.</small>
+                    </div>
+
+                    <p id="dilation-explanation">
+                        The near clock runs at 70.71% of the far-away
+                        clock's rate.
+                    </p>
+
+
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Object Comparison -->
+        <section id="comparison">
+            <h2>Earth, Sun, and Black Hole</h2>
+            <div id="comparison-container"></div>
+
+            <div class="mass-comparison">
+                <h3>Does Black Hole Mass Affect Time Dilation?</h3>
+
+                <p>
+                    Compare black holes with different masses at the
+                    same distance measured in Schwarzschild radii.
+                </p>
+
+                <label for="mass-slider">
+                    Black Hole Mass:
+                    <strong>
+                        <span id="mass-value">10</span>
+                        Solar Masses
+                    </strong>
+                </label>
+
+                <input type="range" id="mass-slider" min="0" max="6" step="0.01" value="1">
+
+                <div class="mass-results">
+                    <div>
+                        <span>Schwarzschild Radius</span>
+                        <strong id="mass-radius">--</strong>
+                    </div>
+
+                    <div>
+                        <span>Observer Distance (2 Rs)</span>
+                        <strong id="mass-distance">--</strong>
+                    </div>
+
+                    <div>
+                        <span>Time Dilation Factor</span>
+                        <strong id="mass-factor">--</strong>
+                    </div>
+                </div>
+
+                <p class="mass-explanation">
+                    At 2 Schwarzschild radii, the time dilation factor
+                    stays the same regardless of black hole mass.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- Physics -->
+
+        <section id="physics">
+            <h2>Physics Explained</h2>
+
+            <p>
+                Einstein's general relativity describes gravity as
+                the curvature of spacetime. Near a black hole,
+                gravitational time dilation becomes especially significant.
+            </p>
+
+            <div class="physics-grid">
+                <article class="physics-card">
+                    <h3>1. Schwarzschild Radius</h3>
+
+                    <div class="physics-equation">
+                        R<sub>s</sub> = 2GM / c<sup>2</sup>
+                    </div>
+
+                    <p>
+                        The Schwarzschild radius is the radius of the event horizon
+                        of a non-rotating, uncharged black hole. It increases
+                        proportionally with mass. It provides a natural distance
+                        scale for comparing black holes of different sizes.
+                    </p>
+
+                    <p>
+                        G = Gravitational constant<br>
+                        M = Black hole mass<br>
+                        c = Speed of light
+                    </p>
+                </article>
+
+                <article class="physics-card">
+                    <h3>2. Gravitational Time Dilation</h3>
+
+                    <div class="physics-equation">
+                        Δτ / Δt = √(1 − R<sub>s</sub> / r)
+                    </div>
+
+                    <p>
+                        A stationary clock near a black hole runs more slowly
+                        relative to a distant clock. The ratio gives the fraction
+                        of distant time experienced by the nearby observer.
+                        At 2 Rs, this fraction is about 0.7071. One hour near
+                        the black hole corresponds to about 1 hour and 25 minutes
+                        for the distant observer. This is how the simulator
+                        calculates both clock rates and the one-hour prediction.
+                    </p>
+
+                    <p>
+                        Δτ = Time measured near the black hole<br>
+                        Δt = Time measured by an ideal distant observer at infinity<br>
+                        r = Radial coordinate from the black hole
+                    </p>
+                </article>
+
+                <article class="physics-card">
+                    <h3>3. Why Mass Cancels Out</h3>
+
+                    <div class="physics-equation">
+                        r = kR<sub>s</sub>
+                    </div>
+
+                    <div class="physics-equation">
+                        Δτ / Δt = √(1 − 1/k)
+                    </div>
+
+                    <p>
+                        When distance is measured as a multiple
+                        of Schwarzschild radii, the mass cancels out.
+                        At the same value of k, black holes of
+                        different masses produce the same time
+                        dilation factor. However, the actual distance in kilometers
+                        is greater for a more massive black hole at the same k.
+                        This explains why changing mass in the comparison changes
+                        the horizon radius but not the clock-rate ratio at 2 Rs.
+                    </p>
+                </article>
+            </div>
+
+            <div class="physics-limitations">
+                <h3>Model Assumptions and Limitations</h3>
+
+                <p>
+                    This simulator uses the Schwarzschild model,
+                    which describes a non-rotating, uncharged
+                    black hole.
+                </p>
+
+                <p>
+                    The equation compares stationary observers
+                    outside the event horizon with an observer
+                    at infinity, approximated by a clock sufficiently far away.
+                    A stationary observer must be supported against gravity;
+                    the model does not represent a person standing on a surface.
+                    Each observer measures their own clock ticking normally.
+                </p>
+
+                <p>
+                    It does not describe freely falling observers,
+                    orbiting spacecraft, or rotating black holes.
+                    The visualization is schematic and not to scale.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- User Guide -->
+        <section id="about">
+            <h2>How to Use This Lab</h2>
+
+            <p>
+                Explore gravitational time dilation through
+                interactive simulations and comparisons.
+                Follow the steps below to investigate how
+                gravity affects the passage of time.
+            </p>
+
+            <div class="guide-grid">
+
+                <article class="guide-card">
+                    <span class="guide-number">01</span>
+                    <h3>Adjust Your Distance</h3>
+                    <p>
+                        Use the distance slider to move the observer
+                        closer to or farther from the black hole.
+                        Distance is measured in Schwarzschild radii (Rs).
+                    </p>
+                </article>
+
+                <article class="guide-card">
+                    <span class="guide-number">02</span>
+                    <h3>Compare the Clocks</h3>
+                    <p>
+                        Press Start to compare two clocks:
+                        one near the black hole and one far away.
+                        Notice how the difference grows over time.
+                    </p>
+                </article>
+
+                <article class="guide-card">
+                    <span class="guide-number">03</span>
+                    <h3>Explore Black Hole Mass</h3>
+                    <p>
+                        Change the black hole mass using the
+                        logarithmic slider in the Comparison section.
+                        Observe how the Schwarzschild radius changes
+                        while the time dilation factor at 2 Rs
+                        remains constant.
+                    </p>
+                </article>
+
+                <article class="guide-card">
+                    <span class="guide-number">04</span>
+                    <h3>Understand the Physics</h3>
+                    <p>
+                        Visit Physics Explained to learn how
+                        Schwarzschild radius and gravitational
+                        time dilation are calculated.
+                        Review the model assumptions to understand
+                        what the simulation represents.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- References -->
+
+        <section id="references">
+            <h2>Scientific References</h2>
+
+            <p>
+                This project is based on general relativity
+                and the Schwarzschild model of spacetime.
+                The following sources provide scientific
+                background and supporting explanations.
+            </p>
+
+            <div class="references-list">
+
+                <article class="reference-card">
+                    <h3>1. NASA — Black Holes</h3>
+                    <p>
+                        NASA Science.
+                        Background information about black holes,
+                        event horizons, and gravitational effects.
+                    </p>
+                    <a href="https://science.nasa.gov/universe/black-holes/" target="_blank" rel="noopener noreferrer">
+                        Read Source
+                    </a>
+                </article>
+
+                <article class="reference-card">
+                    <h3>2. OpenStax — University Physics Volume 3</h3>
+                    <p>
+                        OpenStax, Rice University.
+                        A calculus-based physics textbook covering
+                        relativity and modern physics.
+                    </p>
+                    <a href="https://openstax.org/details/books/university-physics-volume-3" target="_blank"
+                        rel="noopener noreferrer">
+                        Read Source
+                    </a>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Black Hole Time Lab | Astronomy SIP</p>
+    </footer>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+const g=id=>document.getElementById(id), slider=g('distance-slider'), display=g('distance-value'), art=g('pov-art');
+function sync(){const r=parseFloat(display.textContent);if(!Number.isFinite(r)||r<=1)return;const z=.35+2.9*Math.pow((1/r-0.1)/(1/1.01-0.1),1.15);art.style.transform='scale('+Math.max(.35,z)+')';g('pov-distance').textContent=r.toFixed(2)+' Rs';}
+function mode(p){g('pov').style.display=p?'block':'none';g('pov-credit').style.display=p?'block':'none';g('black-hole-display').style.display=p?'none':'block';g('pov-btn').setAttribute('aria-pressed',p);g('diagram-btn').setAttribute('aria-pressed',!p);g('pov-btn').style.background=p?'#0284c7':'#18283b';g('diagram-btn').style.background=p?'#18283b':'#0284c7';}
+new MutationObserver(sync).observe(display,{childList:true,characterData:true,subtree:true});slider.addEventListener('input',()=>requestAnimationFrame(sync));g('pov-btn').onclick=()=>mode(true);g('diagram-btn').onclick=()=>mode(false);mode(true);sync();
+});
+</script></body>
+
+</html>
