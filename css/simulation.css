@@ -629,14 +629,17 @@
     .guide-card p, .reference-card p, .physics-card p { margin-bottom: 0; }
 }
 
-/* Align the explanation endings across the three desktop physics cards. */
+/* Align the beginning of the text across desktop physics cards. */
 @media (min-width: 901px) {
-    .physics-card:nth-child(-n+2) {
+    .physics-card > .physics-equation {
+        box-sizing: border-box;
+        height: 80px;
         display: flex;
-        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin: 22px 0;
     }
-    .physics-card:nth-child(-n+2) > p:last-child {
-        margin-top: auto;
-        padding-top: 14px;
+    .physics-card:nth-child(-n+2) > .physics-equation {
+        margin-bottom: 124px;
     }
 }
