@@ -628,3 +628,15 @@
     .physics-equation { margin: 14px 0; padding: 12px 8px; }
     .guide-card p, .reference-card p, .physics-card p { margin-bottom: 0; }
 }
+
+/* Align the explanation endings across the three desktop physics cards. */
+@media (min-width: 901px) {
+    .physics-card:nth-child(-n+2) {
+        display: flex;
+        flex-direction: column;
+    }
+    .physics-card:nth-child(-n+2) > p:last-child {
+        margin-top: auto;
+        padding-top: 14px;
+    }
+}
