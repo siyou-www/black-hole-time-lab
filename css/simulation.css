@@ -538,7 +538,7 @@
 
 /* ===== Step 22: Time Difference Calculator ===== */
 .time-prediction { margin-top: 24px; padding: 20px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-card); }
-.time-prediction h3 { font-size: 18px; margin: 0 0 16px; }
+.time-prediction h3 { font-size: 20px; margin: 0 0 16px; }
 .prediction-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
 .prediction-grid span { display: block; color: var(--text-secondary); font-size: 13px; }
 .prediction-grid strong { display: block; font-size: clamp(18px,3vw,32px); font-variant-numeric: tabular-nums; color: #fbbf24; }
@@ -601,7 +601,7 @@
 }
 .black-hole-visual h3, .simulation-controls h3, .comparison-card h3,
 .mass-comparison h3, .physics-card h3, .physics-limitations h3,
-.guide-card h3, .reference-card h3 { font-size: 18px; margin-bottom: 12px; }
+.guide-card h3, .reference-card h3 { font-size: 20px; margin-bottom: 12px; }
 .simulation-container { gap: 20px; }
 .simulation-controls p { background: transparent; padding: 0; margin: 12px 0; }
 .simulation-controls label { margin-top: 16px; margin-bottom: 8px; }
@@ -609,7 +609,7 @@
 .time-dilation-info .time-stat { background: transparent; border: 0; padding: 8px 12px; }
 .stat-label { margin-bottom: 5px; }
 .time-prediction { margin-top: 16px; padding-top: 16px; }
-.time-prediction h3 { font-size: 16px; margin-bottom: 12px; }
+.time-prediction h3 { font-size: 18px; margin-bottom: 12px; }
 .prediction-grid > div:first-child { background: #1b1817; }
 .prediction-grid > div:last-child { background: #101c2b; }
 .mass-results > div, .physics-equation { background: #131e30; border-color: #202c40; }
@@ -620,7 +620,7 @@
     .simulation-container, #comparison-container, .physics-grid, .guide-grid, .references-list { gap: 12px; }
     .black-hole-visual h3, .simulation-controls h3, .comparison-card h3,
     .mass-comparison h3, .physics-card h3, .physics-limitations h3,
-    .guide-card h3, .reference-card h3 { font-size: 16px; margin-bottom: 10px; }
+    .guide-card h3, .reference-card h3 { font-size: 18px; margin-bottom: 10px; }
     .time-dilation-info .time-stat { padding: 6px 4px; }
     .prediction-grid > div { padding: 8px; }
     .mass-results { gap: 10px; margin-top: 18px; }
